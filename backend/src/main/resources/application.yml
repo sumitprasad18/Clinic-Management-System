@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: smart-clinic-api
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/smart_clinic}
+    username: ${SPRING_DATASOURCE_USERNAME:clinic_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:clinic_password}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+server:
+  port: 8080
+app:
+  jwt:
+    secret: ${APP_JWT_SECRET:local-development-secret-key-change-this-before-deploying-123456}
+    expiration-hours: 12

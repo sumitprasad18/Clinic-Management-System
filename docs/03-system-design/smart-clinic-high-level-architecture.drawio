@@ -1,0 +1,95 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" modified="2026-11-30T18:00:00.000Z" agent="ChatGPT" version="24.7.17" type="device">
+  <diagram id="scms-architecture" name="High-Level Architecture">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1050" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="patient" value="Patient&lt;br/&gt;Browser / mobile browser" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f3ff;strokeColor=#4b6b88;" vertex="1" parent="1">
+          <mxGeometry x="40" y="100" width="210" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="staff" value="Clinic staff&lt;br/&gt;Receptionist / doctor / admin" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f3ff;strokeColor=#4b6b88;" vertex="1" parent="1">
+          <mxGeometry x="40" y="230" width="210" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="react" value="React Web Application&lt;br/&gt;Responsive UI • role-based screens" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e9f6ec;strokeColor=#5b8a65;" vertex="1" parent="1">
+          <mxGeometry x="330" y="155" width="250" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="api" value="Spring Boot Backend&lt;br/&gt;REST APIs • Spring Security • JWT&lt;br/&gt;business rules • validation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3edff;strokeColor=#8064a2;" vertex="1" parent="1">
+          <mxGeometry x="680" y="145" width="300" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="core" value="Core Modules&lt;br/&gt;Patients • doctors • bookings" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff4e8;strokeColor=#b07a43;" vertex="1" parent="1">
+          <mxGeometry x="650" y="365" width="220" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="queue" value="Queue Module&lt;br/&gt;Tokens • priority • live status" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff4e8;strokeColor=#b07a43;" vertex="1" parent="1">
+          <mxGeometry x="900" y="365" width="220" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="clinical" value="Clinical Module&lt;br/&gt;Consultations • prescriptions" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff4e8;strokeColor=#b07a43;" vertex="1" parent="1">
+          <mxGeometry x="1150" y="365" width="220" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="pg" value="PostgreSQL&lt;br/&gt;Primary database • source of truth" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f3ff;strokeColor=#4b6b88;" vertex="1" parent="1">
+          <mxGeometry x="180" y="600" width="230" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="redis" value="Redis&lt;br/&gt;Cache • broker • short-lived state" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f3ff;strokeColor=#4b6b88;" vertex="1" parent="1">
+          <mxGeometry x="460" y="600" width="230" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="ws" value="WebSocket Service&lt;br/&gt;Live queue updates" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f3ff;strokeColor=#4b6b88;" vertex="1" parent="1">
+          <mxGeometry x="740" y="600" width="230" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="worker" value="Background Workers&lt;br/&gt;Reminders • PDF jobs • retries" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f3ff;strokeColor=#4b6b88;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="600" width="230" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="wa" value="WhatsApp Business Platform&lt;br/&gt;Confirmations • queue alerts" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff4e8;strokeColor=#b07a43;" vertex="1" parent="1">
+          <mxGeometry x="60" y="810" width="260" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="pdf" value="PDF Generation&lt;br/&gt;Prescription documents" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff4e8;strokeColor=#b07a43;" vertex="1" parent="1">
+          <mxGeometry x="520" y="810" width="240" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ai" value="Optional AI Service&lt;br/&gt;Bounded clinic information assistant" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff4e8;strokeColor=#b07a43;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="810" width="300" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="a1" value="HTTPS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="patient" target="react">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" value="HTTPS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="staff" target="react">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a3" value="JSON / REST" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="react" target="api">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="api" target="core">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="api" target="queue">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="api" target="clinical">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a7" value="read / write" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="core" target="pg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a8" value="transactional data" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="queue" target="pg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a9" value="cache / broker" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="api" target="redis">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a10" value="events" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="queue" target="ws">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a11" value="enqueue tasks" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="api" target="worker">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a12" value="send messages" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="worker" target="wa">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a13" value="generate" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="worker" target="pdf">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a14" value="controlled requests" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="api" target="ai">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

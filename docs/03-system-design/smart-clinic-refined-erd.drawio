@@ -1,0 +1,95 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" modified="2026-11-30T18:55:00.000Z" agent="ChatGPT" version="24.7.17" type="device">
+  <diagram id="scms-refined-erd" name="Refined Logical ERD">
+    <mxGraphModel dx="1700" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1750" pageHeight="1050" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="clinics" value="&lt;b&gt;CLINICS&lt;/b&gt;&lt;hr/&gt;PK clinic_id&lt;br/&gt;name&lt;br/&gt;address&lt;br/&gt;phone&lt;br/&gt;timezone&lt;br/&gt;is_active" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;align=left;verticalAlign=top;spacing=7;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="70" width="220" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="users" value="&lt;b&gt;USERS&lt;/b&gt;&lt;hr/&gt;PK user_id&lt;br/&gt;email (unique)&lt;br/&gt;phone&lt;br/&gt;password_hash&lt;br/&gt;is_active" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;align=left;verticalAlign=top;spacing=7;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="320" y="70" width="230" height="165" as="geometry" />
+        </mxCell>
+        <mxCell id="memberships" value="&lt;b&gt;CLINIC_MEMBERSHIPS&lt;/b&gt;&lt;hr/&gt;PK membership_id&lt;br/&gt;FK clinic_id&lt;br/&gt;FK user_id&lt;br/&gt;role&lt;br/&gt;is_active" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;align=left;verticalAlign=top;spacing=7;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="610" y="70" width="260" height="165" as="geometry" />
+        </mxCell>
+        <mxCell id="patients" value="&lt;b&gt;PATIENTS&lt;/b&gt;&lt;hr/&gt;PK patient_id&lt;br/&gt;FK clinic_id&lt;br/&gt;FK user_id (nullable)&lt;br/&gt;full_name&lt;br/&gt;date_of_birth&lt;br/&gt;phone" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;align=left;verticalAlign=top;spacing=7;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="340" width="250" height="185" as="geometry" />
+        </mxCell>
+        <mxCell id="doctors" value="&lt;b&gt;DOCTORS&lt;/b&gt;&lt;hr/&gt;PK doctor_id&lt;br/&gt;FK clinic_id&lt;br/&gt;FK user_id&lt;br/&gt;specialty&lt;br/&gt;is_active" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;align=left;verticalAlign=top;spacing=7;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="350" y="340" width="250" height="165" as="geometry" />
+        </mxCell>
+        <mxCell id="schedules" value="&lt;b&gt;DOCTOR_SCHEDULES&lt;/b&gt;&lt;hr/&gt;PK schedule_id&lt;br/&gt;FK doctor_id&lt;br/&gt;weekday&lt;br/&gt;start_time&lt;br/&gt;end_time&lt;br/&gt;slot_duration_minutes" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;align=left;verticalAlign=top;spacing=7;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="660" y="340" width="270" height="185" as="geometry" />
+        </mxCell>
+        <mxCell id="appointments" value="&lt;b&gt;APPOINTMENTS&lt;/b&gt;&lt;hr/&gt;PK appointment_id&lt;br/&gt;FK clinic_id&lt;br/&gt;FK patient_id&lt;br/&gt;FK doctor_id&lt;br/&gt;booking_type&lt;br/&gt;appointment_date&lt;br/&gt;scheduled_start (nullable)&lt;br/&gt;scheduled_end (nullable)&lt;br/&gt;status" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;align=left;verticalAlign=top;spacing=7;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="990" y="340" width="300" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="queue" value="&lt;b&gt;QUEUE_ENTRIES&lt;/b&gt;&lt;hr/&gt;PK queue_entry_id&lt;br/&gt;FK clinic_id&lt;br/&gt;FK appointment_id (unique)&lt;br/&gt;FK doctor_id&lt;br/&gt;queue_date&lt;br/&gt;token_number&lt;br/&gt;status&lt;br/&gt;priority_at (nullable)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;align=left;verticalAlign=top;spacing=7;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1350" y="340" width="300" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="checkins" value="&lt;b&gt;CHECK_INS&lt;/b&gt;&lt;hr/&gt;PK check_in_id&lt;br/&gt;FK queue_entry_id (unique)&lt;br/&gt;method&lt;br/&gt;checked_in_at&lt;br/&gt;FK checked_in_by_user_id (nullable)&lt;br/&gt;credential_hash (nullable)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;align=left;verticalAlign=top;spacing=7;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1350" y="700" width="300" height="185" as="geometry" />
+        </mxCell>
+        <mxCell id="consultations" value="&lt;b&gt;CONSULTATIONS&lt;/b&gt;&lt;hr/&gt;PK consultation_id&lt;br/&gt;FK appointment_id (unique)&lt;br/&gt;FK doctor_id&lt;br/&gt;started_at&lt;br/&gt;ended_at&lt;br/&gt;clinical_notes" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;align=left;verticalAlign=top;spacing=7;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="990" y="700" width="300" height="185" as="geometry" />
+        </mxCell>
+        <mxCell id="prescriptions" value="&lt;b&gt;PRESCRIPTIONS&lt;/b&gt;&lt;hr/&gt;PK prescription_id&lt;br/&gt;FK consultation_id (unique)&lt;br/&gt;issued_at&lt;br/&gt;pdf_storage_key" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;align=left;verticalAlign=top;spacing=7;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="650" y="700" width="280" height="165" as="geometry" />
+        </mxCell>
+        <mxCell id="items" value="&lt;b&gt;PRESCRIPTION_ITEMS&lt;/b&gt;&lt;hr/&gt;PK item_id&lt;br/&gt;FK prescription_id&lt;br/&gt;medicine_name&lt;br/&gt;dosage&lt;br/&gt;frequency&lt;br/&gt;duration&lt;br/&gt;instructions" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;align=left;verticalAlign=top;spacing=7;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="340" y="700" width="260" height="185" as="geometry" />
+        </mxCell>
+        <mxCell id="notifications" value="&lt;b&gt;NOTIFICATION_LOGS&lt;/b&gt;&lt;hr/&gt;PK notification_id&lt;br/&gt;FK appointment_id&lt;br/&gt;channel&lt;br/&gt;template_key&lt;br/&gt;status&lt;br/&gt;sent_at&lt;br/&gt;provider_message_id" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;align=left;verticalAlign=top;spacing=7;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="700" width="250" height="185" as="geometry" />
+        </mxCell>
+        <mxCell id="rel1" value="1 to many" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeColor=#333333;strokeWidth=1;" edge="1" parent="1" source="clinics" target="memberships">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel2" value="1 to many" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeColor=#333333;strokeWidth=1;" edge="1" parent="1" source="users" target="memberships">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel3" value="1 to many" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeColor=#333333;strokeWidth=1;" edge="1" parent="1" source="clinics" target="patients">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel4" value="0 or 1 to many" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeColor=#333333;strokeWidth=1;" edge="1" parent="1" source="users" target="patients">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel5" value="1 to many" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeColor=#333333;strokeWidth=1;" edge="1" parent="1" source="clinics" target="doctors">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel6" value="1 to 0 or 1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeColor=#333333;strokeWidth=1;" edge="1" parent="1" source="users" target="doctors">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel7" value="1 to many" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeColor=#333333;strokeWidth=1;" edge="1" parent="1" source="doctors" target="schedules">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel8" value="1 to many" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeColor=#333333;strokeWidth=1;" edge="1" parent="1" source="patients" target="appointments">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel9" value="1 to many" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeColor=#333333;strokeWidth=1;" edge="1" parent="1" source="doctors" target="appointments">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel10" value="1 to 0 or 1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeColor=#333333;strokeWidth=1;" edge="1" parent="1" source="appointments" target="queue">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel11" value="1 to 0 or 1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeColor=#333333;strokeWidth=1;" edge="1" parent="1" source="queue" target="checkins">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel12" value="1 to 0 or 1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeColor=#333333;strokeWidth=1;" edge="1" parent="1" source="appointments" target="consultations">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel13" value="1 to 0 or 1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeColor=#333333;strokeWidth=1;" edge="1" parent="1" source="consultations" target="prescriptions">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel14" value="1 to many" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeColor=#333333;strokeWidth=1;" edge="1" parent="1" source="prescriptions" target="items">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel15" value="1 to many" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERone;startArrow=ERmany;endFill=0;startFill=0;strokeColor=#333333;strokeWidth=1;" edge="1" parent="1" source="appointments" target="notifications">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

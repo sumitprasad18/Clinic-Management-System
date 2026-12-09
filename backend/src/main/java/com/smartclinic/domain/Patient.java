@@ -1,0 +1,3 @@
+package com.smartclinic.domain;
+import jakarta.persistence.*;import java.time.*;
+@Entity @Table(name="patients") public class Patient { @Id @GeneratedValue(strategy=GenerationType.IDENTITY) public Long id; @ManyToOne(fetch=FetchType.LAZY) @JoinColumn(name="clinic_id",nullable=false) public Clinic clinic; @OneToOne(fetch=FetchType.LAZY) @JoinColumn(name="user_id",unique=true) public AppUser user; @Column(name="full_name",nullable=false,length=140) public String fullName; @Column(nullable=false,length=30) public String phone; @Column(name="date_of_birth") public LocalDate dateOfBirth; @Column(name="created_at") public OffsetDateTime createdAt=OffsetDateTime.now(); public Patient(){} }

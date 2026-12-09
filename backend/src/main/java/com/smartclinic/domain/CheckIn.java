@@ -1,0 +1,3 @@
+package com.smartclinic.domain;
+import jakarta.persistence.*;import java.time.*;
+@Entity @Table(name="check_ins") public class CheckIn { @Id @GeneratedValue(strategy=GenerationType.IDENTITY) public Long id; @OneToOne(fetch=FetchType.LAZY) @JoinColumn(name="queue_entry_id",nullable=false,unique=true) public QueueEntry queueEntry; @Column(nullable=false,length=20) public String method; @Column(name="checked_in_at",nullable=false) public OffsetDateTime checkedInAt=OffsetDateTime.now(); @ManyToOne(fetch=FetchType.LAZY) @JoinColumn(name="checked_in_by") public AppUser checkedInBy; public CheckIn(){} }

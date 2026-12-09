@@ -1,0 +1,3 @@
+package com.smartclinic.domain;
+import jakarta.persistence.*;
+@Entity @Table(name="doctors") public class Doctor { @Id @GeneratedValue(strategy=GenerationType.IDENTITY) public Long id; @ManyToOne(fetch=FetchType.LAZY) @JoinColumn(name="clinic_id",nullable=false) public Clinic clinic; @OneToOne(fetch=FetchType.LAZY) @JoinColumn(name="user_id",nullable=false,unique=true) public AppUser user; @Column(nullable=false,length=120) public String specialty; @Column(length=40) public String room; @Column(name="daily_capacity",nullable=false) public int dailyCapacity=30; public boolean active=true; public Doctor(){} }
